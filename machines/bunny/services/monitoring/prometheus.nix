@@ -10,6 +10,7 @@ let
     } // x.extra))
     (x: {
       global.scrape_interval = "15s";
+      storage.tsdb.retention.time = "1w";
       scrape_configs = x;
     })
     (pkgs.writers.writeYAML "prometheus.yaml")
