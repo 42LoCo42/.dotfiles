@@ -130,6 +130,7 @@ in
             # personal
             "https://id.eleonora.gay"
             "https://vw.eleonora.gay"
+            "https://searx.bunny"
 
             # banking
             "https://spk-vorpommern.de"

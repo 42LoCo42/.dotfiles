@@ -7,6 +7,14 @@ server:
 ui:
   static_use_hash: true
 
+engines:
+  - name: brave
+    engine: brave
+    disabled: true
+
+  - name: google
+    disabled: false
+
 enabled_plugins:
   - 'Hostnames plugin' # https://docs.searxng.org/src/searx.plugins.hostnames.html
 
