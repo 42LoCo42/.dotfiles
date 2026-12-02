@@ -364,6 +364,8 @@ in
             config = ''
               (set-face-foreground 'line-number "#ebdbb2")
               (set-face-background 'line-number nil)
+              (set-face-attribute  'line-number              nil :inherit 'default)
+              (set-face-attribute  'line-number-current-line nil :inherit 'default)
               (global-display-line-numbers-mode 1)
             '';
 
