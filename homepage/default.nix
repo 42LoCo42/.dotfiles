@@ -1,17 +1,28 @@
 pkgs:
 let
-  python = pkgs.python3.withPackages (p: with p; [ fonttools ]);
+  font = pkgs.stdenv.mkDerivation {
+    name = "homepage-font";
+    src = ./.;
 
-  font = pkgs.lib.pipe pkgs.nerd-fonts.iosevka [
-    (x: "${x}/share/fonts/truetype/NerdFonts/Iosevka/IosevkaNerdFont-Regular.ttf")
-    (x: (pkgs.runCommand "iosevka" {
-      nativeBuildInputs = with pkgs; [ python woff2 ];
-    }) ''
+    nativeBuildInputs = with pkgs; [
+      (python3.withPackages (p: with p; [
+        fonttools
+      ]))
+      woff2
+    ];
+
+    env.FONT = pkgs.lib.join "/" [
+      pkgs.nerd-fonts.iosevka
+      "share/fonts/truetype/NerdFonts"
+      "Iosevka/IosevkaNerdFont-Regular.ttf"
+    ];
+
+    installPhase = ''
       mkdir -p $out
-      python ${./subset.py} ${x} $out/iosevka.ttf
+      python subset.py $FONT $out/iosevka.ttf
       woff2_compress $out/iosevka.ttf
-    '')
-  ];
+    '';
+  };
 
   homepage = pkgs.stdenv.mkDerivation {
     name = "homepage";
