@@ -220,6 +220,7 @@ in
       };
 
       persist = {
+        ".config/GIMP" = { };
         ".config/steamguard-cli" = { };
 
         ".local/share/chatterino" = { };
@@ -241,6 +242,7 @@ in
       packages = with pkgs; [
         asn
         chatterino7
+        gimp
         jameica
         lice
         rsyncy
