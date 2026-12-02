@@ -46,17 +46,19 @@ block content
         br
 
         +neofetch("Name"     , "Eleonora (\"Nori\")")
-        +neofetch("Pronouns" , "it/xe/she")
+
         +neofetch("Age")
           span(id = "age")
+
+        +neofetch("Pronouns" , "it/xe/she")
 
         +neofetch("Public keys")
           a(href = "/age-pubkey.txt" download = "") age
           = ", "
           a(href = "/gpg-pubkey.asc" download = "") gpg
 
-        +neofetch("Studying")
-          a(href = "https://www.iu.org/bachelor/cyber-security") Cyber Security
+        +neofetch("Working at")
+          a(href = "https://planet-ic.de") PLANET IC GmbH
 
         +neofetch("GitHub")
           a(href = "https://github.com/42LoCo42") Link
@@ -69,12 +71,11 @@ block content
 
         +neofetch("Languages")
         +neosub("Human"         , "German (native), English (fluent)")
-        +neosub("Systems"       , "C/C++, Go, Rust")
+        +neosub("Systems"       , "C, C++, Go, Rust")
         +neosub("Functional"    , "Haskell, Lisp, Elixir")
-        +neosub("JVM"           , "Java, Kotlin")
+        +neosub("JVM"           , "Java (Spring), Kotlin")
+        +neosub("Web"           , "TypeScript, Svelte")
         +neosub("Scripting"     , "Bash, Python")
-        +neosub("Want to learn" , "OCaml, ")
-          a(href = "https://c9x.me/compile") QBE
 
         +neofetch("Trans rights are", "Human rights")
         br
