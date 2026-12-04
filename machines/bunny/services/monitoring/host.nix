@@ -27,9 +27,11 @@ in
       path = with pkgs; [ prometheus-podman-exporter ];
 
       script = ''
-        exec env PATH=$PATH:${helpers}  \
-          prometheus-podman-exporter    \
-            --collector.enable-all      \
+        exec env                                        \
+          CONTAINER_HOST=unix:///run/podman/podman.sock \
+          PATH=$PATH:${helpers}                         \
+          prometheus-podman-exporter                    \
+            --collector.enable-all                      \
             --web.listen-address :${toString ports.podman}
       '';
     };

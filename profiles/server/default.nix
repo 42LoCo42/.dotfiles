@@ -9,7 +9,7 @@
         "github.com/tailscale/caddy-tailscale@v0.0.0-20260826180304-de41b249af4f"
       ];
 
-      hash = "sha256-MVYI+y9pQbGF/DAPG7NnCW8vGJW2F+SqucasbTj4Hvo=";
+      hash = "sha256-b5FaVUEORl8iRHMZoWa0BW2VEvSASKlB7EBbcR4yH6A=";
     }).overrideAttrs {
       doCheck = false;
     };

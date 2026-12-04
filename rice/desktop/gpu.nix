@@ -33,8 +33,8 @@ in
       hardware.graphics.enable32Bit = true;
 
       environment = {
-        systemPackages = [
-          self.inputs.obscura.packages.${pkgs.stdenv.system}.nvidia.entries.nvtop
+        systemPackages = with pkgs; [
+          nvtop
         ];
 
         sessionVariables.MOZ_DISABLE_RDD_SANDBOX = "1";

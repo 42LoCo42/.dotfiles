@@ -64,7 +64,7 @@
         meta.mainProgram = drv.pname;
       });
 
-      factorio-space-age.__input = {
+      factorio.__input = {
         makeDesktopItem.__hijack = {
           exec.__prepend = "gamemoderun ";
         };
@@ -91,7 +91,6 @@
         immich-folder-album-creator
         molecule
         pinlist
-        prometheus-podman-exporter
         pug
         socket-activate
         vencloud

@@ -8,7 +8,8 @@ let
     inherit (pkgs.stdenv) system;
   };
 
-  pkgs' = mvs.at (mvs.revOf "linux_zen" "7.2.15");
+  # pkgs' = mvs.at (mvs.revOf "linux_zen" "7.2.15");
+  pkgs' = pkgs;
 in
 {
   options.rice.desktop.zenkernel.enable = mkOption {
