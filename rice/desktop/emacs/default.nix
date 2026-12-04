@@ -987,6 +987,29 @@ in
             extraPackages = with pkgs; [ gopls ];
           };
 
+          lsp-go = {
+            defer = true;
+
+            hook = ''
+              (go-mode . (lambda ()
+                (add-hook 'before-save-hook #'lsp-organize-imports t t)))
+            '';
+
+            custom = ''
+              (lsp-go-use-placeholders nil)
+              (lsp-go-analyses '((ST1000 . :json-false)
+                                 (ST1020 . :json-false)
+                                 (ST1021 . :json-false)
+                                 (ST1022 . :json-false)))
+            '';
+
+            config = ''
+              (lsp-register-custom-settings
+                '(("gopls.completeUnimported" t t)
+                  ("gopls.staticcheck" t t)))
+            '';
+          };
+
           haskell-mode = {
             bind' = ''
               :map haskell-mode-map
