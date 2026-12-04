@@ -197,6 +197,10 @@ in
               ; disable tabs in org-mode
               (org-mode . (lambda () (indent-tabs-mode 0)))
 
+              ; set tab-width in python-mode for indent highlighting
+              (python-mode . (lambda ()
+                (setq-local tab-width 4)))
+
               ; show matching parentheses
               (prog-mode . show-paren-mode)
 

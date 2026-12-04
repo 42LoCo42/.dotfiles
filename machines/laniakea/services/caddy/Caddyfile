@@ -21,6 +21,12 @@ doc.laniakea {
 	reverse_proxy papra:8080
 }
 
+##### factorio #####
+
+factorio.laniakea {
+	reverse_proxy factorio:8080
+}
+
 ##### qbittorrent #####
 
 qbit.laniakea {

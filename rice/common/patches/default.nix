@@ -1,5 +1,9 @@
-{ lib, self, ... }: {
-  nixpkgs.overlays = lib.singleton (_: prev:
+{ lib, self, ... }:
+let
+  inherit (lib) head importJSON mapAttrs match pipe replaceString singleton;
+in
+{
+  nixpkgs.overlays = singleton (_: prev:
     let obscura = self.inputs.obscura.packages.${prev.stdenv.system}; in
     self.inputs.obscura.lib.infuse prev ({
       ########## temporary overrides ##########
@@ -68,6 +72,19 @@
         makeDesktopItem.__hijack = {
           exec.__prepend = "gamemoderun ";
         };
+
+        versions.__assign = pipe prev.factorio [
+          (x: head (match "(.*)/package.nix:.*" x.meta.position))
+          (x: importJSON "${x}/versions.json")
+          (mapAttrs (_: mapAttrs (_: mapAttrs (_: x: x // {
+            needsAuth = false;
+
+            url = replaceString
+              "factorio.com/get-download"
+              "factorio.laniakea"
+              x.url;
+          }))))
+        ];
       };
 
       syncplay.__output = {
