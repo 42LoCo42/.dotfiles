@@ -34,11 +34,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796373726,
-        "narHash": "sha256-5j3PcT3Jy17Zwf9YyOIRjI++fpoS2vpYg+V46nJ3rLg=",
+        "lastModified": 1796483483,
+        "narHash": "sha256-KOG/nFMVnTrw4sNtXOXt4N03KEFVUll8OQ1BNm7mbaA=",
         "owner": "42loco42",
         "repo": "aquaris",
-        "rev": "916efd81bd9cdc8719669ce768a5db6cdeccb340",
+        "rev": "60b03d854b16952e170ce612cae14c3b32c38744",
         "type": "github"
       },
       "original": {
@@ -273,11 +273,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1796296170,
-        "narHash": "sha256-MPMBE8ueAie4C1RdSReCo2Vgi17QgGN6gRgOz4pJEiw=",
+        "lastModified": 1796482584,
+        "narHash": "sha256-JTe21oWYLcUGT/RuQAG8MFe237fte/pnyNNnP52xNIM=",
         "owner": "42loco42",
         "repo": "obscura",
-        "rev": "fcc6a136a027375d4b695893b8b37396e983683a",
+        "rev": "fdd27fd6275fd96353475a653ccc311de552b911",
         "type": "github"
       },
       "original": {
