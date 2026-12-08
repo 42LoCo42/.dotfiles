@@ -43,6 +43,11 @@
 
   programs.steam.enable = true;
 
+  services.udev.extraHwdb = ''
+    evdev:name:Lenovo Lenovo Calliope USB Keyboard Consumer Control*
+     KEYBOARD_KEY_90011=micmute
+  '';
+
   home-manager.sharedModules = [{
     aquaris = {
       persist = {
