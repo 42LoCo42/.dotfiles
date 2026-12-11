@@ -30,6 +30,7 @@ in
           }
         ];
 
+        eva = aquaris.cfg.users.eva // { nopass = true; };
         mel = aquaris.cfg.users.mel // { nopass = true; };
       };
 
@@ -77,7 +78,7 @@ in
     };
 
     nix.settings = {
-      allowed-users = [ "mel" ];
+      allowed-users = [ "eva" "mel" ];
 
       # disable pasta, it massively slows down & timeouts caddy's src fetch
       pasta-path = "";
