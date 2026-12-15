@@ -899,6 +899,7 @@ in
               (eldoc-idle-delay 0)
               (eldoc-documentation-strategy 'eldoc-documentation-compose-eagerly)
 
+              (lsp-enable-on-type-formatting nil)
               (lsp-headerline-breadcrumb-enable nil)
               (lsp-idle-delay 0)
               (lsp-inlay-hint-enable t)
