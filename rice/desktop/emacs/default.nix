@@ -588,6 +588,20 @@ in
             '';
           };
 
+          rfc-mode = {
+            defer = true;
+
+            bind' = ''
+              ("C-h C-r" . (lambda ()
+                (interactive)
+                (select-window (rfc-mode-browse))))
+            '';
+
+            custom = ''
+              (rfc-mode-directory (concat user-emacs-directory "rfc"))
+            '';
+          };
+
           link-hint = {
             autoload = "link-hint--get-links";
 
