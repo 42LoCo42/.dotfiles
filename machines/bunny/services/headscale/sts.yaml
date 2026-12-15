@@ -2,7 +2,7 @@ listen: "0.0.0.0:8081"
 
 headscale:
   url: "http://127.0.0.1:8080"
-  api_key: "$HEADSCALE_API_KEY"
+  api_key_env: "HEADSCALE_API_KEY"
 
 trusts:
   - issuer: "https://token.actions.githubusercontent.com"
@@ -10,5 +10,6 @@ trusts:
     rules:
       - match:
           repository: "42LoCo42/obscura"
+          repository_id: "675963252"
         tags:
           - "tag:nix-builder"

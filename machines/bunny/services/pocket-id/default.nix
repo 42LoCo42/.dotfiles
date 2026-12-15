@@ -27,6 +27,7 @@
     environment = {
       ANALYTICS_DISABLED = "true";
       APP_URL = "https://id.${config.rice.domain}";
+      CACHE_PATH = "/tmp";
       PORT = "8080";
       TRUST_PROXY = "true";
 

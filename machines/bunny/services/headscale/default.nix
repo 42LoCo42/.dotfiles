@@ -20,12 +20,11 @@
     path = with pkgs; [
       coreutils
       curl
-      envsubst
       jq
 
       headscale
       headscale-sts
-      prometheus-tailscale-exporter
+      # prometheus-tailscale-exporter
     ];
 
     script = ''
@@ -51,13 +50,12 @@
         done
       } &
 
-      envsubst < ${./sts.yaml} > /tmp/sts.yaml
-      headscale-sts --config /tmp/sts.yaml &
+      headscale-sts --config ${./sts.yaml} &
 
-      tailscale-exporter                    \
-        --listen-address :9090              \
-        --headscale-address localhost:50443 \
-        --headscale-insecure               &
+      # tailscale-exporter                    \
+      #   --listen-address :9090              \
+      #   --headscale-address localhost:50443 \
+      #   --headscale-insecure               &
 
       exec headscale serve
     '';

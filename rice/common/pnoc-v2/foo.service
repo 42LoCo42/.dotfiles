@@ -1,0 +1,39 @@
+[Service]
+Type=simple
+
+Environment=PATH=/nix/store/dxicg1353pr2xqzdssjhj8lb7lh1shcc-busybox-static-x86_64-unknown-linux-musl-1.37.0/bin
+ExecStart=/nix/store/dxicg1353pr2xqzdssjhj8lb7lh1shcc-busybox-static-x86_64-unknown-linux-musl-1.37.0/bin/sh -c 'echo hi; env; ls /run/systemd; sleep infinity'
+BindReadOnlyPaths=/nix/store/dxicg1353pr2xqzdssjhj8lb7lh1shcc-busybox-static-x86_64-unknown-linux-musl-1.37.0
+
+# done by nix service confinement
+InaccessiblePaths=-+/run/pnoc/foo
+RootDirectory=/run/pnoc/foo
+RuntimeDirectory=pnoc/foo
+
+DynamicUser=true
+
+CapabilityBoundingSet=
+LockPersonality=true
+PrivateDevices=true
+PrivateNetwork=true
+PrivateUsers=true
+ProcSubset=pid
+ProtectClock=true
+ProtectControlGroups=true
+ProtectHome=true
+ProtectHostname=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+#SystemCallFilter=~@privileged # conflicts with DynamicUser for some reason
+SystemCallFilter=~@resources
+UMask=0077
+
+# this could break legit shit
+MemoryDenyWriteExecute=true

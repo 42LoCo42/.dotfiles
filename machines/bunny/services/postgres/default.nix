@@ -19,11 +19,11 @@ in
       coreutils
       less
       postgres
-      prometheus-postgres-exporter
+      # prometheus-postgres-exporter
     ];
 
     script = ''
-      postgres_exporter --web.listen-address :9090 &
+      # postgres_exporter --web.listen-address :9090 &
 
       if [ ! -e /data/PG_VERSION ]; then initdb -E UTF8 /data; fi
       cp -v /pg_hba.conf /postgresql.conf /data
