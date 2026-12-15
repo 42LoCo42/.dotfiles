@@ -14,22 +14,15 @@ in
       hydroxide .__assign = obscura.my-hydroxide; # TODO https://codeberg.org/emersion/hydroxide/pulls/138
       prettypst .__assign = obscura.my-prettypst; # TODO https://github.com/antonWetzel/prettypst/issues/11
 
-      # TODO waiting for new release
-      wego = {
-        __input = {
-          buildGoModule.__assign = prev.buildGo127Module;
+      # TODO https://github.com/NixOS/nixpkgs/pull/605328 is only to 3.0
+      wego.__output = {
+        version.__assign = "3.0.1";
+
+        src.__output = {
+          hash.__assign = "sha256-u6Y5yHmaxk0tgrci0S5pKEhtnvvQhhjtJt1E4xa+y7A=";
         };
 
-        __output = {
-          version.__assign = "2.4-unstable-2026-09-26";
-
-          src.__output = {
-            rev.__assign = "14b1e3643badf55963df2889aacd31094a13ac99";
-            hash.__assign = "sha256-quEeOOT8xLyFlpIJBHegJdb67NCg3a2DRBxt2Y/3UP4=";
-          };
-
-          vendorHash.__assign = "sha256-cUwXdC7t0V6sv8EZJyI5GXOU2gCNYsKln59DNv84LO8=";
-        };
+        vendorHash.__assign = "sha256-5+CmThFRLRWSc6kJEY/eiQ6LwL7LM6BLTvaIBnLXxjY=";
       };
 
       ########## permanent overrides ##########
