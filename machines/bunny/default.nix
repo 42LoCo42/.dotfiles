@@ -126,7 +126,7 @@ in
 
       mel = {
         aquaris.persist = {
-          "school" = { };
+          "fileshare" = { };
         };
       };
     };

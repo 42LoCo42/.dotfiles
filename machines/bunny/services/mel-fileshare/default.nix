@@ -3,16 +3,16 @@ let
   app = "${pkgs.directorylister}:${dir}:ro";
   dir = "/srv/directory-lister";
 in
-(_: { }) {
+{
   rice.caddy = {
     volumes = [ app ];
 
-    cfg."school" = ''
+    cfg."mel" = ''
       root ${dir}
 
       file_server /app/assets/*
 
-      php_fastcgi mel-school:8080 {
+      php_fastcgi mel-fileshare:8080 {
         capture_stderr
         env FILES_PATH /media
         env TIMEZONE Europe/Berlin
@@ -20,7 +20,7 @@ in
     '';
   };
 
-  virtualisation.pnoc.mel-school = {
+  virtualisation.pnoc.mel-fileshare = {
     path = with pkgs; [ php ];
     script = "exec php-fpm -F -y ${./php-fpm.conf}";
 
@@ -30,7 +30,7 @@ in
 
     volumes = [
       app
-      "/home/mel/school:/media:ro"
+      "/home/mel/fileshare:/media:ro"
     ];
   };
 }
