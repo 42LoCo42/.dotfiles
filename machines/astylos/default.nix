@@ -37,10 +37,6 @@
     };
   };
 
-  hardware.graphics.extraPackages = with pkgs; [
-    mesa.opencl
-  ];
-
   programs.steam.enable = true;
 
   services.udev.extraHwdb = ''

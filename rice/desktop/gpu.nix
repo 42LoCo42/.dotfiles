@@ -87,8 +87,15 @@ in
         opencl.enable = true;
       };
 
-      environment.variables = {
-        ROC_ENABLE_PRE_VEGA = "1";
+      environment = {
+        variables = {
+          ROC_ENABLE_PRE_VEGA = "1";
+        };
+
+        systemPackages = with pkgs; [
+          clinfo
+          rocmPackages.rocminfo
+        ];
       };
     })
 
